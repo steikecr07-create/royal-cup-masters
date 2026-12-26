@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Royal Cup Masters</title>
+<style>
+:root{--bg:#070b16;--panel:#101a31;--panel2:#142344;--line:#27385d;--gold:#e8c66a;--blue:#4b82ff;--text:#f4f6ff;--muted:#9aa9c7;--green:#53d6a3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203a70 0,#0b1327 42%,var(--bg) 75%);color:var(--text);font-family:Inter,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#080e1deF;backdrop-filter:blur(14px);border-bottom:1px solid #293858}
+nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;letter-spacing:2px;color:var(--gold)}.brand span{color:#fff}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:13px;font-weight:700}nav a:hover{color:var(--gold)}
+.wrap{max-width:1180px;margin:auto;padding:28px 22px}.hero{padding:76px 30px 58px;text-align:center;border:1px solid #34476d;border-radius:24px;background:linear-gradient(135deg,#16284aee,#0d1529ee 60%,#1b2440ee);position:relative;overflow:hidden;box-shadow:0 25px 90px #0008}
+.hero:before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 20deg,transparent,#e8c66a22,transparent,#4b82ff22,transparent);animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.hero>*{position:relative}.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:900}.hero h1{font-size:clamp(42px,8vw,82px);line-height:.95;margin:18px 0 12px;letter-spacing:-3px}.hero h1 span{display:block;color:var(--gold)}.hero p{color:var(--muted);letter-spacing:2px;font-size:12px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:650px;margin:30px auto 0}.stat{background:#091326aa;border:1px solid #394b70;border-radius:14px;padding:17px}.stat b{display:block;color:var(--gold);font-size:28px}.stat small{color:var(--muted);letter-spacing:1px}
+.section{margin-top:48px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.section h2{margin:0;font-size:25px}.section-head p{color:var(--muted);font-size:13px;margin:6px 0 0}.pill{border:1px solid #53658c;border-radius:30px;padding:7px 12px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1px}
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.card{background:linear-gradient(145deg,#121f39,#0d172c);border:1px solid var(--line);border-radius:16px;overflow:hidden}.card-title{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.card-title b{color:var(--gold);letter-spacing:1px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:#8294b8;font-size:10px;letter-spacing:1px;text-transform:uppercase}td,th{padding:11px 14px;border-bottom:1px solid #202e4b}tr:last-child td{border-bottom:0}.rank{color:var(--gold);font-weight:900}.team{font-weight:700}.muted{color:var(--muted)}
+.bracket{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.round h3{font-size:12px;color:var(--gold);letter-spacing:1.5px;margin:0 0 12px}.match{padding:13px;background:#101b33;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}.slot{display:flex;justify-content:space-between;padding:7px 0;font-size:12px}.slot+ .slot{border-top:1px solid #253454}.score{color:var(--gold);font-weight:900}
+footer{text-align:center;padding:42px 20px;color:#7182a4;font-size:11px;letter-spacing:1.5px}
+.notice{margin-top:18px;padding:13px 16px;border-radius:12px;border:1px dashed #51658f;color:var(--muted);font-size:12px}
+@media(max-width:700px){nav{align-items:flex-start;flex-direction:column}nav a{margin:0 12px 0 0}.groups{grid-template-columns:1fr}.bracket{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px}.stat b{font-size:23px}.hero{padding:55px 16px}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand">ROYAL <span>CUP MASTERS</span></div><div><a href="#grupos">GRUPOS</a><a href="#playoffs">PLAYOFFS</a><a href="#formato">FORMATO</a></div></nav></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">CLASH ROYALE • ESPORTS TOURNAMENT</div><h1>ROYAL CUP <span>MASTERS</span></h1><p>THE ROAD TO THE CROWN</p>
+<div class="stats"><div class="stat"><b id="prize">$200</b><small>PRIZE POOL • USD</small></div><div class="stat"><b id="teamsCount">28</b><small>TEAMS</small></div><div class="stat"><b>04</b><small>GROUPS</small></div></div></section>
+<section class="section" id="grupos"><div class="section-head"><div><h2>Fase de grupos</h2><p>28 equipes • 4 grupos • 7 equipes por grupo</p></div><span class="pill">GROUP STAGE</span></div><div class="groups" id="groups"></div></section>
+<section class="section" id="playoffs"><div class="section-head"><div><h2>Playoffs</h2><p>Chave de dupla eliminação — Upper e Lower Bracket</p></div><span class="pill">DOUBLE ELIMINATION</span></div><div class="bracket" id="bracket"></div></section>
+<section class="section" id="formato"><div class="section-head"><div><h2>Formato da competição</h2><p>Informações oficiais do torneio</p></div></div><div class="card" style="padding:20px;line-height:1.8;color:var(--muted);font-size:14px">A competição começa com quatro grupos de sete equipes. A classificação e os classificados para os playoffs serão definidos conforme as regras oficiais do torneio. Os playoffs serão disputados em formato Double Elimination: uma equipe precisa perder duas séries para ser eliminada.</div><div class="notice" id="syncStatus">Modo demonstração: conecte sua planilha Google Sheets seguindo o README incluído no projeto.</div></section>
+</main><footer>ROYAL CUP MASTERS • COMPETE FOR THE CROWN</footer>
+<script>
+/* CONFIGURAÇÃO: cole aqui a URL do Web App do Google Apps Script após publicar. */
+´https://script.google.com/macros/s/AKfycbyCCx6rQA_48ydjkuEYoY9E62yT_1yQYcwLrcz2HfBbYfW7IoUpWDldzqrq-JaU4SgnBA/exec = "";´´
+const demo = {
+ prize:"200",
+ groups:["A","B","C","D"].map(g=>({name:"GROUP "+g,teams:Array.from({length:7},(_,i)=>({name:"Equipe "+g+(i+1),w:0,l:0,pts:0}))})),
+ bracket:[
+ {name:"UPPER BRACKET",matches:[["1º Grupo A","1º Grupo B"],["1º Grupo C","1º Grupo D"],["Vencedor UB1","Vencedor UB2"]]},
+ {name:"LOWER BRACKET",matches:[["Perdedor UB1","Perdedor UB2"],["Vencedor LB1","Perdedor UB3"],["Vencedor LB2","Perdedor UB4"]]},
+ {name:"GRAND FINAL",matches:[["Vencedor Upper","Vencedor Lower"],["Reset (se necessário)","—"]]}
+ ]};
+function render(data){
+ document.getElementById("prize").textContent="$"+(data.prize||"200");
+ const groups=document.getElementById("groups");groups.innerHTML="";
+ (data.groups||demo.groups).forEach((g,idx)=>{
+ let rows=(g.teams||[]).map((t,i)=>`<tr><td class="rank">${i+1}</td><td class="team">${esc(t.name)}</td><td>${t.w??0}</td><td>${t.l??0}</td><td class="score">${t.pts??0}</td></tr>`).join("");
+ groups.insertAdjacentHTML("beforeend",`<div class="card"><div class="card-title"><b>${esc(g.name||"GROUP "+String.fromCharCode(65+idx))}</b><span class="muted">7 TEAMS</span></div><table><thead><tr><th>#</th><th>Equipe</th><th>V</th><th>D</th><th>Pts</th></tr></thead><tbody>${rows}</tbody></table></div>`);
+ });
+ const b=document.getElementById("bracket");b.innerHTML="";
+ (data.bracket||demo.bracket).forEach(r=>{let matches=(r.matches||[]).map((m,i)=>`<div class="match"><div class="slot"><span>${esc(m[0]||"A definir")}</span><b class="score">—</b></div><div class="slot"><span>${esc(m[1]||"A definir")}</span><b class="score">—</b></div></div>`).join("");b.insertAdjacentHTML("beforeend",`<div class="round"><h3>${esc(r.name)}</h3>${matches}</div>`);});
+ document.getElementById("teamsCount").textContent=(data.groups||demo.groups).reduce((n,g)=>n+(g.teams||[]).length,0);
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function load(){if(!API_URL){render(demo);return;}try{let r=await fetch(API_URL);if(!r.ok)throw Error("HTTP "+r.status);let d=await r.json();render(d);document.getElementById("syncStatus").textContent="Dados sincronizados com Google Sheets."; }catch(e){render(demo);document.getElementById("syncStatus").textContent="Não foi possível carregar a planilha. Verifique a URL do Apps Script. Exibindo dados de demonstração.";}}
+load();
+</script></body></html>
